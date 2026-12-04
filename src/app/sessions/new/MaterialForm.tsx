@@ -2,9 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { KickIcon } from "@/components/KickShell";
 import { Button, Notice } from "@/components/ui";
 import { mission } from "@mission";
-import { MAX_FILES, MAX_PAGES, PrepError, preparePages } from "@/lib/upload/prepare";
+import { MAX_FILES, PrepError, preparePages } from "@/lib/upload/prepare";
 import { saveMaterial, startSession } from "./actions";
 
 const ACCEPTS: Record<string, string> = {
@@ -14,7 +15,7 @@ const ACCEPTS: Record<string, string> = {
 
 type Status = { kind: "idle" } | { kind: "working"; message: string } | { kind: "error"; message: string };
 
-export function MaterialForm({ kinds }: { kinds: string[] }) {
+export function MaterialForm({ kinds, learnerName }: { kinds: string[]; learnerName: string }) {
   const router = useRouter();
   const [files, setFiles] = useState<File[]>([]);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -67,65 +68,66 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5">
-      {allowText && (
-        <div className="grid gap-2">
-          <label htmlFor="text" className="text-sm font-medium text-ink">
-            {mission.material.prompt}
-          </label>
-          <textarea
-            id="text"
-            name="text"
-            rows={7}
-            disabled={working}
-            placeholder={mission.material.examples}
-            className="rounded-control border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-muted focus:border-accent"
-          />
-          <p className="text-sm text-ink-muted">{mission.material.examples}</p>
-        </div>
-      )}
-
+    <form onSubmit={onSubmit} className="grid gap-4">
       {fileKinds.length > 0 && (
         <div className="grid gap-2">
-          <label htmlFor="files" className="text-sm font-medium text-ink">
-            {allowText ? "…or upload" : mission.material.prompt}
+          <label className="flex cursor-pointer flex-col items-center gap-1 rounded-card border-2 border-dashed border-accent bg-surface px-4 py-6 text-center focus-within:outline-2 focus-within:outline-focus">
+            <KickIcon icon="camera" className="mb-2 size-10 text-accent" />
+            <span className="text-sm font-extrabold text-accent">Tap to take a photo of your worksheet</span>
+            <span className="text-xs text-ink-muted">Snap {learnerName}&apos;s fractions worksheet from school ⚽</span>
+            <input
+              type="file"
+              multiple
+              accept={accept}
+              className="sr-only"
+              disabled={working}
+              onChange={(event) => {
+                setFiles(Array.from(event.target.files ?? []).slice(0, MAX_FILES));
+                setStatus({ kind: "idle" });
+              }}
+            />
+            <span className="sr-only">You can also upload a photo or PDF.</span>
           </label>
-          <input
-            id="files"
-            type="file"
-            multiple
-            accept={accept}
-            disabled={working}
-            onChange={(e) => {
-              setFiles(Array.from(e.target.files ?? []).slice(0, MAX_FILES));
-              setStatus({ kind: "idle" });
-            }}
-            className="rounded-control border border-dashed border-line bg-surface-muted p-4 text-sm text-ink file:mr-3 file:rounded-control file:border-0 file:bg-accent file:px-3 file:py-2 file:text-accent-ink"
-          />
-          <p className="text-sm text-ink-muted">
-            {[
-              fileKinds.includes("photo") ? "photos or screenshots" : "",
-              fileKinds.includes("pdf") ? "a PDF" : "",
-            ]
-              .filter(Boolean)
-              .join(" or ")}
-            ; up to {MAX_FILES} files, {MAX_PAGES} pages total.
-          </p>
           {files.length > 0 && (
             <ul className="text-sm text-ink-muted">
-              {files.map((f) => (
-                <li key={f.name + f.size}>• {f.name}</li>
-              ))}
+              {files.map((file, index) => <li key={index}>• {file.name}</li>)}
             </ul>
           )}
         </div>
       )}
-
+      {allowText && (
+        <>
+          {fileKinds.length > 0 && (
+            <div className="flex items-center gap-3 text-xs font-bold text-ink-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">OR</div>
+          )}
+          <textarea
+            name="text"
+            rows={3}
+            aria-label="Study notes"
+            disabled={working}
+            placeholder={mission.material.examples}
+            className="kick-input border-line text-sm"
+          />
+        </>
+      )}
+      <div className="mt-1">
+        <p className="mb-2 text-sm font-bold text-accent">Or try this sample ⚽</p>
+        <div className="rounded-card border border-[#efdb9b] bg-[#fff9e6] p-3 text-sm">
+          <h2 className="font-bold">Sample: 4th Grade Fractions</h2>
+          <ol className="my-2 list-inside list-decimal space-y-1 text-ink-muted">
+            <li>Which pizza shows 1/2? 🍕🍕🍕🍕</li>
+            <li>What is 1/4 + 1/4?</li>
+            <li>Which fraction is bigger: 2/3 or 1/3?</li>
+          </ol>
+          <button type="submit" form="sample-material" disabled={working} data-step="use-sample" className="cursor-pointer py-1 font-bold text-warning">
+            Use this sample →
+          </button>
+        </div>
+      </div>
       {status.kind === "error" && <Notice tone="danger">{status.message}</Notice>}
       {status.kind === "working" && <Notice>{status.message}</Notice>}
-
-      <Button type="submit" size="lg" disabled={working}>
-        {working ? "Working…" : "Continue"}
+      <Button type="submit" size="lg" disabled={working} className="mt-2 w-full">
+        {working ? "Working…" : "Start Practice! ⚽"}
       </Button>
     </form>
   );

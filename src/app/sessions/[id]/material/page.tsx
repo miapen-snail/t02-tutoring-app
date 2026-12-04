@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ButtonLink, Card, Notice, PageShell } from "@/components/ui";
+import { KickProgress, KickShell } from "@/components/KickShell";
+import { ButtonLink, Card, Notice } from "@/components/ui";
 import { getSession, pageUrl } from "@/lib/store";
 import { ReadingMaterial } from "./ReadingMaterial";
 
@@ -13,9 +15,7 @@ export default function MaterialPage({ params }: PageProps<"/sessions/[id]/mater
   return (
     <Suspense
       fallback={
-        <PageShell title="What I'm studying">
-          <p className="text-ink-muted">Loading…</p>
-        </PageShell>
+        <KickShell step={2}><p className="p-4 text-ink-muted">Loading…</p></KickShell>
       }
     >
       {params.then(({ id }) => <Material id={id} />)}
@@ -31,11 +31,11 @@ async function Material({ id }: { id: string }) {
   const pages = Array.from({ length: material.page_count }, (_, i) => i + 1);
 
   return (
-    <PageShell
-      title={material.title || "What I'm studying"}
-      intro="Step 2 of 4: what the app found in the material."
-    >
-      <div className="grid gap-6">
+    <KickShell step={2}>
+      <div className="grid gap-4 p-4">
+        <KickProgress step={2} />
+        <Link href="/sessions/new" className="text-sm font-bold text-accent">← Back</Link>
+        <h1 className="text-2xl font-extrabold">{material.title || "Load Your Playbook! 📋"}</h1>
         {!ready ? (
           <ReadingMaterial sessionId={id} status={material.status} error={material.error} />
         ) : (
@@ -58,11 +58,7 @@ async function Material({ id }: { id: string }) {
                 ))}
               </ol>
             </Card>
-            <div>
-              <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice">
-                Start practice
-              </ButtonLink>
-            </div>
+            <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice">Start Practice! ⚽</ButtonLink>
           </>
         )}
 
@@ -80,6 +76,6 @@ async function Material({ id }: { id: string }) {
           </Card>
         )}
       </div>
-    </PageShell>
+    </KickShell>
   );
 }

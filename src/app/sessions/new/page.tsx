@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Button, Card, PageShell } from "@/components/ui";
+import { KickProgress, KickShell } from "@/components/KickShell";
 import { getProfile } from "@/lib/store";
 import { mission } from "@mission";
 import { MaterialForm } from "./MaterialForm";
@@ -9,20 +10,19 @@ import { useSample } from "./actions";
 
 export const metadata: Metadata = { title: "What I'm studying" };
 
-// Screen 2 of 4: the material to practice from — pasted text and/or photos or
-// a PDF, or the bundled sample material.
 export default function NewSessionPage() {
   return (
-    <PageShell
-      title="What I'm studying"
-      intro={`Step 2 of 4: ${mission.material.prompt}`}
-    >
-      <Card className="max-w-xl">
-        <Suspense fallback={<p className="text-ink-muted">Loading…</p>}>
+    <KickShell step={2}>
+      <div className="px-4 pb-6 pt-3">
+        <KickProgress step={2} />
+        <Link href="/" className="my-3 block text-sm font-bold text-accent">← Back</Link>
+        <h1 className="text-2xl font-extrabold">Load Your Playbook! 📋</h1>
+        <p className="mb-4 mt-1 text-sm text-ink-muted">{mission.material.prompt}</p>
+        <Suspense fallback={<p role="status">Loading…</p>}>
           <MaterialGate />
         </Suspense>
-      </Card>
-    </PageShell>
+      </div>
+    </KickShell>
   );
 }
 
@@ -30,16 +30,9 @@ async function MaterialGate() {
   const profile = await getProfile();
   if (!profile) redirect("/onboard");
   return (
-    <div className="grid gap-5">
-      <MaterialForm kinds={mission.material.kinds} />
-      <div className="rounded-control border border-line bg-surface-muted p-4">
-        <p className="mb-2 text-sm text-ink-muted">Nothing handy? Try the bundled sample material.</p>
-        <form action={useSample}>
-          <Button variant="secondary" type="submit" data-step="use-sample">
-            Use the sample material
-          </Button>
-        </form>
-      </div>
-    </div>
+    <>
+      <form id="sample-material" action={useSample} />
+      <MaterialForm kinds={mission.material.kinds} learnerName={profile.learnerName} />
+    </>
   );
 }

@@ -1,67 +1,27 @@
-/*
- * The app's look, in one place (decision 007, "Built for change").
- * Restyle the whole app by editing this file: screens and building blocks
- * only use these names (bg-surface, text-ink, shadow-card, ...) and the class
- * hooks at the bottom (.btn, .field-label, .card, .app-bar).
- *
- * Look: "HUD style", chosen by the tutor on 2026-10-20 (decision 011,
- * Amendment 1): the April Hologram HUD prototype's deep-space background,
- * glowing cyan edges and uppercase cyan headings. Always dark. Wording stays
- * plain and adult (decision 011); printed pages stay black on white
- * (web/src/app/sessions/[id]/print/print.css).
- * Fonts are chosen in fonts.ts; the app name is in brand.ts.
- */
-
 :root {
-  color-scheme: dark;
-
-  /* Page and surfaces: deep space and see-through glass panels */
-  --page: #04040e;
-  --surface: rgba(8, 22, 44, 0.72);
-  --surface-muted: rgba(14, 34, 62, 0.8);
-  --line: rgba(34, 211, 238, 0.42);
-
-  /* Text */
-  --ink: #e8faff;
-  --ink-muted: #8ec5d6;
-
-  /* Brand: the app bar, and cyan as the accent */
-  --brand: rgba(4, 10, 24, 0.85);
-  --brand-ink: #67e8f9; /* cyan: headings, labels, app name */
-  --accent: var(--mission-accent, #22d3ee); /* set from mission.config.ts on <html> */
-  --accent-ink: #e8faff; /* text on accent buttons */
-  --accent-soft: rgba(34, 211, 238, 0.1);
-  --glow: rgba(34, 211, 238, 0.5);
-
-  /* Meaning (also used for grading results, decision 003) */
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.12);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
-
-  /* Keyboard focus ring */
-  --focus: #67e8f9;
-
-  /* The animated galaxy behind every page (components/GalaxyBackground.tsx) */
-  --galaxy-star: #ffffff;
-  --galaxy-star-tint: #7df9ff;
-  --galaxy-nebula-1: rgba(88, 28, 135, 0.38); /* purple, lower left */
-  --galaxy-nebula-2: rgba(14, 116, 144, 0.3); /* teal, upper right */
-  --galaxy-nebula-3: rgba(37, 99, 235, 0.14); /* blue, middle */
-  --galaxy-glow: rgba(34, 211, 238, 0.1); /* follows the cursor */
+  color-scheme: light;
+  --page: #f0f7f2;
+  --surface: #fff;
+  --surface-muted: #e8f5ed;
+  --line: #b7d5c1;
+  --ink: #1a1a2e;
+  --ink-muted: #426752;
+  --brand: #fff;
+  --brand-ink: #1a7a3c;
+  --accent: var(--mission-accent, #1a7a3c);
+  --accent-ink: #fff;
+  --accent-soft: #dfefe4;
+  --success: #226d36;
+  --success-soft: #e8f5e9;
+  --warning: #935800;
+  --warning-soft: #fff8e1;
+  --danger: #ad2822;
+  --danger-soft: #ffebee;
+  --focus: #934e00;
+  --gold: #f5a623;
 }
 
-/*
- * Turn the values above into Tailwind classes. Tailwind's built-in color
- * palette is switched off, so screens can't use colors from outside this file.
- */
 @theme inline {
-  --color-*: initial;
-  --color-transparent: transparent;
-  --color-current: currentColor;
-
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
@@ -80,70 +40,77 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-focus: var(--focus);
-
-  /* Fonts (loaded in fonts.ts) */
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
-  --font-mono: var(--font-code);
-
-  /* Corners */
-  --radius-control: 0.5rem;
-  --radius-card: 0.875rem;
-
-  /* Effects: glass panels with a cyan edge, and the HUD glow */
-  --shadow-card: inset 0 0 0 1px rgba(34, 211, 238, 0.2), 0 0 22px rgba(34, 211, 238, 0.12);
-  --shadow-glow: 0 0 0 1px var(--glow), 0 0 18px var(--glow);
+  --font-sans: 'Noto Sans', Roboto, Arial, sans-serif;
+  --font-display: 'Noto Sans', Roboto, Arial, sans-serif;
+  --radius-control: 0.8rem;
+  --radius-card: 1rem;
+  --shadow-card: 0 2px 7px #173e2622;
+  --shadow-glow: 0 3px 9px #194c2c35;
 }
 
-/* ---- HUD effects ---- */
+h1, h2 { color: var(--accent); }
+.app-bar { border-bottom: 2px solid var(--accent); }
+.btn-primary { border-radius: 999px; font-weight: 700; box-shadow: var(--shadow-glow); }
+.btn-primary:hover { background-color: #145f30; }
 
-/* Deep space. The stars, nebulae and cursor glow are drawn by
-   components/GalaxyBackground.tsx (colors above); never printed. */
-body {
-  background-color: var(--page);
-}
-@media print {
-  .galaxy { display: none; }
-}
+.kick-shell { min-height: 100dvh; width: 100%; max-width: 36rem; margin-inline: auto; display: flex; flex-direction: column; }
+.kick-shell[data-step-page='2'] { background: var(--surface-muted); }
+.kick-header, .kick-footer { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: white; color: var(--accent); }
+.kick-header { border-bottom: 2px solid var(--accent); }
+.kick-footer { justify-content: space-around; border-top: 1px solid var(--line); margin-top: auto; }
+.kick-footer [aria-current='step'] { color: #a45500; }
+.kick-progress { display: flex; gap: 0.35rem; }
+.kick-progress > div { flex: 1; display: grid; gap: 0.28rem; }
+.kick-progress span { height: 0.45rem; border-radius: 1rem; background: #dce2df; }
+.kick-progress [data-progress='done'] { background: var(--accent); }
+.kick-progress [data-progress='current'] { background: var(--gold); }
+.kick-progress small { font-size: 0.65rem; color: var(--ink-muted); font-weight: 700; }
+.kick-panel { border-radius: 1rem; background: white; box-shadow: var(--shadow-card); }
+.kick-input { width: 100%; padding: .67rem 1rem; color: var(--ink); border: 1px solid #79ad89; border-radius: .75rem; background: var(--page); }
+.kick-label { display: block; margin-bottom: .3rem; font-size: .75rem; font-weight: 700; }
+.kick-progress-label { color: var(--warning); font-weight: 700; font-size: .75rem; }
+.kick-level { display: inline-flex; align-items: center; justify-content: center; padding: .55rem .3rem; width: 100%; border: 1px solid var(--line); border-radius: 2rem; background: white; font-size: .72rem; font-weight: 700; cursor: pointer; }
+.kick-level-input:checked + .kick-level { background: var(--gold); border-color: var(--gold); color: #402300; }
+.kick-level-input:focus-visible + .kick-level { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-/* Page and panel headings: uppercase cyan with a glow */
-h1,
-h2 {
-  color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-shadow: 0 0 14px var(--glow);
-}
-
-/* ---- Hooks used by the building blocks (web/src/components/ui) ---- */
-
-.app-bar {
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
-}
-.app-bar .app-name {
-  color: var(--brand-ink);
-  text-shadow: 0 0 12px var(--glow);
-}
-
-.card {
-  backdrop-filter: blur(4px);
-}
-
-.btn {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.btn-primary {
-  background: rgba(34, 211, 238, 0.16);
-  border: 1px solid rgba(34, 211, 238, 0.7);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
-}
-
-/* Short field labels only (checkbox sentences stay in normal case) */
-.field-label {
-  color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.75rem;
-}
+.kick-scoreboard { display: flex; justify-content: space-between; gap: 0.35rem; padding: 0.65rem 1rem; background: #14552b; color: white; font-size: .83rem; font-weight: 800; }
+.kick-pitch { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 28rem; padding: 1rem; isolation: isolate; color: white; background: #2d8450; }
+.kick-pitch::before { content: ''; position: absolute; z-index: -1; top: 50%; left: 0; width: 100%; border-top: 1px dashed #ffffff3d; }
+.kick-pitch::after { content: ''; position: absolute; z-index: -1; top: 50%; left: 50%; translate: -50% -50%; width: 46%; aspect-ratio: 1; border: 2px dashed #ffffff37; border-radius: 50%; }
+.kick-question { width: 100%; padding: .7rem; border-radius: 1rem; background: white; color: #104525; text-align: center; font-size: 1.03rem; font-weight: 850; }
+.kick-lineup { margin-top: .75rem; text-align: center; font-size: .91rem; font-weight: 800; }
+.kick-lineup p { margin-top: .35rem; }
+.kick-nets { display: grid; width: 100%; gap: .65rem; margin-top: auto; }
+.kick-net { position: relative; display: grid; justify-items: center; align-content: center; gap: .18rem; min-height: 7rem; min-width: 0; padding: .45rem .2rem; overflow-wrap: anywhere; border: 2px solid #dcece0; border-bottom-width: 5px; border-radius: .8rem; background: repeating-linear-gradient(90deg,#21664419 0 1px,transparent 1px 8px), repeating-linear-gradient(#21664419 0 1px,transparent 1px 8px), #fffefa; color: #104525; line-height: 1.15; }
+.kick-net:not(:disabled) { cursor: pointer; }
+.kick-net:not(:disabled):hover, .kick-net:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 2px; }
+.kick-net small { font-size: .68rem; font-weight: 800; }
+.fraction-picture { width: 2.75rem; height: 2.75rem; }
+.kick-net[data-outcome='right'] { background-color: #134825; color: #baffab; border-color: #73ff55; box-shadow: 0 0 .9rem #39ff14; }
+.kick-net[data-outcome='wrong'] { background-color: #ffebee; border-color: #e04437; box-shadow: 0 0 .8rem #ff553f; }
+.kick-net[data-outcome='dim'] { opacity: .4; }
+.kick-shot { position: absolute; bottom: -.8rem; left: 50%; translate: -50% 0; font-size: 1.55rem; animation: kick-shot .26s ease-out both; }
+.kick-call { position: absolute; top: -4.5rem; right: -1.4rem; font-size: 1.25rem; }
+@keyframes kick-shot { from { transform: translateY(2rem) rotate(-30deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kick-shot { animation: none; } }
+.kick-celebrate, .kick-oops { align-self: center; padding: .6rem 1rem; border-radius: 2rem; font-size: 1.05rem; font-weight: 850; text-align: center; }
+.kick-celebrate { background: var(--gold); color: #402300; }
+.kick-confetti { margin-block: 1rem; text-align: center; font-size: 1rem; }
+.kick-confetti-bottom { margin-block: 1.15rem auto; }
+[data-practice-state='right'] .kick-nets { margin-top: .4rem; }
+[data-practice-state='right'] .kick-pitch::before { top: 30%; left: 7%; width: 86%; height: 52%; border: 1px solid #ffffff52; border-radius: .2rem; }
+[data-practice-state='wrong'] { background: #2d8450; }
+[data-practice-state='wrong'] .kick-pitch { min-height: 19rem; border-bottom: 1px dashed #ffffff55; }
+[data-practice-state='wrong'] .kick-question { background: none; color: white; }
+[data-practice-state='wrong'] .kick-net { min-height: 6rem; }
+.kick-study-picture { display: grid; place-items: center; width: 8rem; height: 6rem; margin: .3rem 0 .75rem; border-radius: .8rem; background: white; box-shadow: var(--shadow-card); }
+.kick-study-picture .fraction-picture { width: 3.8rem; height: 3.8rem; }
+.kick-oops { justify-self: center; background: #b93924; color: white; }
+.kick-miss-note, .kick-hint { border-radius: 1rem; border: 2px solid var(--gold); padding: .65rem .75rem; font-size: .84rem; }
+.kick-miss-note { background: white; }
+.kick-hint { background: #fff8e1; color: #634400; font-weight: 700; }
+.kick-rules { border-radius: 1rem; background: var(--gold); color: #402600; padding: .66rem .85rem; }
+.kick-rules summary { cursor: pointer; font-weight: 850; }
+.kick-rules ul { margin-top: .35rem; font-size: .79rem; }
+.kick-hint-button { cursor: pointer; border-radius: 2rem; background: var(--gold); color: #402300; padding: .45rem 1rem; font-size: .85rem; font-weight: 850; box-shadow: var(--shadow-card); }
+.kick-skip { cursor: pointer; justify-self: center; width: 68%; border-radius: 2rem; border: 1px solid white; color: white; padding: .45rem; font-size: .85rem; font-weight: 800; }

@@ -1,43 +1,18 @@
-# starter — "Learning Mission"
+# FracKick ⚽
 
-A small tutoring app that becomes yours. It has four screens:
+A soccer-themed fractions tutor for a fourth-grader who would rather be on the pitch. Load a worksheet, then kick the ball at picture answers to score goals.
 
-1. **Get to know me** — who the learner is and why they're learning.
-2. **What I'm studying** — paste notes or upload photos/a PDF, and the app picks out the key ideas.
-3. **Practice** — questions written from those ideas, answered right in the app.
-4. **How did I do** — each answer marked, with kind feedback and what to try next.
+## Try it
 
-## Run it
-
-```bash
+```sh
 npm install
-npm run dev
+AI_PROVIDER=mock npm run dev
 ```
 
-Open http://localhost:3000. No accounts, no keys — the built-in mock AI
-(`AI_PROVIDER=mock`, the default) answers from the files in `fixtures/`, so
-everything works offline. On the "What I'm studying" screen, click
-**"Use the sample material"** to try it with nothing to upload.
+Open [localhost:3000/onboard](http://localhost:3000/onboard). Save Leo’s player profile, choose **Start a new session**, then **Use this sample →**. Read the key ideas and hit **Start Practice! ⚽**. Pick a goal to kick; a right answer is worth 10 points. If you miss, try the hint, re-kick, or skip. Running out of lives doesn’t end the round. At Full Time, see your score and what to practice next.
 
-## Make it yours
+You can also upload a worksheet photo or PDF, or paste your own notes. Mock mode uses bundled fractions examples without a key or database. For AI feedback based on your own material, use a provider from `.env.example` instead. Profiles and sessions stay on the local filesystem.
 
-- `mission.config.ts` — the learner, topic, level, question types, colors. Start here.
-- `prompts/teaching-style.md` and `prompts/feedback.md` — how the AI writes, in plain words.
-- `fixtures/` — what the mock AI answers. Rewrite them for your learner so the demo shows your content.
-- `src/features/` — add a feature and switch it on in the config.
-- `src/theme/` — the look.
+Run `npm run check` for the submission checklist, lint and build. Run `npm run test:practice` for the game rules.
 
-## Check your work
-
-```bash
-npm run check        # the submission checklist (pass it before you're done)
-npm run demo:record  # records submission/demo.webm of the whole flow
-```
-
-Some files are locked ("core" — the check will tell you if one changed).
-Add new things in `src/features/` or `src/app/` instead.
-
-## Real AI (optional)
-
-Copy `.env.example` to `.env.local`, set `AI_PROVIDER` to `gemini`,
-`anthropic` or `openai`, and add the matching key. The mock works without any.
+To record the sample walkthrough while the mock server is running, install Chromium with `npx playwright install chromium`, then run `npm run demo:record`. It saves `submission/demo.webm` and four screenshots. Set `DEMO_URL` if the server uses a different port.

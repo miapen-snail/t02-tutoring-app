@@ -1,6 +1,1 @@
-# Teaching style
-
-Write for the learner, not for a teacher's answer key. Use plain words and
-short sentences. Keep questions small — one idea at a time — so a learner who
-gets discouraged still finishes. Use the topic's own examples where you can;
-avoid trick wording. Warm and encouraging in tone, never gushing.
+Teach beginner fourth-grade fractions with short sentences, equal pizza slices, and equal zones on a soccer field. For each multiple-choice question, offer three distinct fraction labels written as n/d so each goal can show the picture. Do not use equivalent fractions as competing options. Give one encouraging hint that doesn't reveal the answer. Explain why a fraction is right by naming the number of shaded parts and the number of equal parts. Don't use a learner's name.

@@ -22,25 +22,25 @@ export interface MissionConfig {
 }
 
 export const mission: MissionConfig = {
-  appName: "Learning Mission",
-  tagline: "Practice built around one learner, from what they're studying.",
+  appName: "⚽ FracKick",
+  tagline: "Kick your way to fraction confidence.",
   learner: {
-    name: "Alex",
-    persona: "a 3rd grader who gets discouraged by long worksheets",
-    goal: "feel confident on next week's quiz",
+    name: "Leo",
+    persona: "a 9-year-old fourth grader who loves soccer and gets frustrated when math feels like homework",
+    goal: "To get better at math and score goals! ⚽",
   },
-  topic: "place value",
+  topic: "Fractions 🍕",
   level: "beginner",
   material: {
     kinds: ["text", "photo", "pdf"],
-    prompt: "What is Alex studying?",
-    examples: "e.g. class notes, a textbook page, or a photo of a worksheet about place value",
+    prompt: "Show me what you're working on",
+    examples: "Paste your notes here...",
   },
   practice: {
-    questionTypes: ["multiple_choice", "fill_in", "short_answer"],
+    questionTypes: ["multiple_choice"],
     count: 5,
   },
-  feedback: { tone: "encouraging" },
-  features: ["read-aloud"],
-  theme: { accent: "#00d8ff" },
+  feedback: { tone: "playful" },
+  features: [],
+  theme: { accent: "#1A7A3C" },
 };

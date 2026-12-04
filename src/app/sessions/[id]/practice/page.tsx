@@ -3,8 +3,9 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Badge, Button, PageShell } from "@/components/ui";
 import { mission } from "@mission";
-import { getSession } from "@/lib/store";
+import { getProfile, getSession } from "@/lib/store";
 import { features } from "@/features";
+import { FracKickPractice } from "@/features/FracKickPractice";
 import { FlashcardInput } from "./FlashcardInput";
 import { StartingPractice } from "./StartingPractice";
 import { submitAnswers } from "./actions";
@@ -32,6 +33,19 @@ async function Practice({ id }: { id: string }) {
   if (session.material.status !== "ready") redirect(`/sessions/${id}/material`);
   const { practice } = session;
   const ready = practice.status === "ready";
+  if (ready && practice.questions.length > 0 && practice.questions.every((q) =>
+    q.type === "multiple_choice" && q.choices && Object.keys(q.choices).length >= 2 && Object.hasOwn(q.choices, q.answer)
+  )) {
+    const profile = await getProfile();
+    return (
+      <FracKickPractice
+        questions={practice.questions}
+        learnerName={profile?.learnerName ?? mission.learner.name}
+        backHref={`/sessions/${id}/material`}
+        action={submitAnswers.bind(null, id)}
+      />
+    );
+  }
   const flagged = practice.questions.filter((q) => q.check_status === "flagged");
   const practiceFeatures = features.filter((f) => f.Practice);
 
